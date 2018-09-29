@@ -206,7 +206,7 @@ So, we need make sure every unit is base 1e8 (< 1e8), and process carry flag, an
 * copy*: copy a `bigint!`
 * expand*: copy a `bigint!` and expand this size to a larger one
 * load-int: load a integer value to `bigint!`
-* load-uint: load a uint32 value to `bigint!`
+* load-uint: load an uint32 value to `bigint!`
 * zero?*: check a value of `bigint!` if it's zero
 * compare: compare two `bigint!` value
 * negative?*: check a value of `bigint!` if it's negative
@@ -224,6 +224,35 @@ So, we need make sure every unit is base 1e8 (< 1e8), and process carry flag, an
 * form: form a `bigint!` value to string, support 2 ~ 16 radix, but 16 radix is very fast
 
 ## `bigdecimal!`
+
+* set-default-prec: set precision, default 20
+* set-exp-min: set min exp, default -1000000000
+* set-exp-max: set max exp, default 1000000000
+* set-rounding-mode: set rounding mode, default ROUND-HALF-UP
+* alloc*: allocate `bigdecimal!` header unit buffer
+* free*: free `bigdecimal!`
+* copy*: copy a `bigdecimal!`
+* expand*: copy a `bigdecimal!` and expand this size to a larger one
+* load-nan: create a NaN `bigdecimal!`
+* load-inf: create a INF `bigdecimal!`
+* NaN?: check a value of `bigdecimal!` if it's NaN
+* INF?: check a value of `bigdecimal!` if it's INF
+* load-int: load a integer value to `bigdecimal!`
+* load-uint: load an uint32 value to `bigdecimal!`
+* shrink: remove no used tail zero
+* zero?*: check a value of `bigdecimal!` if it's zero
+* compare: compare two `bigdecimal!` value
+* load-str: load base10 digit string (only include "0"~"9") to `bigdecimal!`
+* load-float: load base10 float string (support "." and "E") to `bigdecimal!`
+* form: `format` a `bigdecimal!` value to base10 float string
+* left-shift: left shift
+* right-shift: right shift
+* add: add two `bigdecimal!` value
+* sub: sub two `bigdecimal!` value
+* mul: mul two `bigdecimal!` value
+* div: div two `bigdecimal!` value
+* remainder: remainder two `bigdecimal!` value
+* modulo: modulo two `bigdecimal!` value (depends on rounding-mode)
 
 # Differences
 
