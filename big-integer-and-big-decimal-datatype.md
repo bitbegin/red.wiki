@@ -200,6 +200,29 @@ So, we need make sure every unit is base 1e8 (< 1e8), and process carry flag, an
 
 ## `bigint!`
 
+* set-max-size: max bit length, default 1024
+* alloc*: allocate `bigint!` header unit buffer
+* free*: free `bigint!`
+* copy*: copy a `bigint!`
+* expand*: copy a `bigint!` and expand this size to a larger one
+* load-int: load a integer value to `bigint!`
+* load-uint: load a uint32 value to `bigint!`
+* zero?*: check a value of `bigint!` if it's zero
+* compare: compare two `bigint!` value
+* negative?*: check a value of `bigint!` if it's negative
+* absolute*: get an absolute `bigint!`
+* shrink: remove head zero units
+* left-shift: left shift
+* right-shift: right shift
+* add: add two `bigint!` value
+* sub: sub two `bigint!` value
+* mul: mul two `bigint!` value
+* div: div two `bigint!` value (also return remainder)
+* modulo: modulo two `bigint!` value (depends on rounding-mode)
+* load-bin: load a byte array to `bigint!`
+* load-str: load a string to `bigint!`, support 2 ~ 16 radix, but 16 radix is very fast
+* form: form a `bigint!` value to string, support 2 ~ 16 radix, but 16 radix is very fast
+
 ## `bigdecimal!`
 
 # Differences
