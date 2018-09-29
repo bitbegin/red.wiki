@@ -68,10 +68,14 @@ Assumed there exist big1 and big2 for bigint!
 ### add 
 
 1. first set carry flag = 0, position = unit 1
-2. add big1's unit and big2's unit and carry flag, if it overflowed, set carry flag = 1, then loop 2
+2. add big1's unit and big2's unit and carry flag, if it overflowed, set carry flag = 1, position + 1, then loop 2
 
 ### sub
 
+1. first set carry flag = 0, position = unit 1
+2. sub big1's unit and big2's unit and carry flag, if it overflowed, set carry flag = 1, position + 1, then loop 2
+
+### mul
 
 
 
