@@ -254,6 +254,10 @@ So, we need make sure every unit is base 1e8 (< 1e8), and process carry flag, an
 * remainder: remainder two `bigdecimal!` value
 * modulo: modulo two `bigdecimal!` value (depends on rounding-mode)
 
+## Examples
+
+There are many examples in "tests/source/runtime/bigint-test.reds" and "tests/source/runtime/bigdecimal-test.reds"
+
 # Differences
 
 * `bigint!` is for integer calculation, `bigdecimal!` is for float calculation
