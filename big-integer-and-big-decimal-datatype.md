@@ -10,4 +10,11 @@ In some cases, this situation is not allowed, for example, in money apps. So if 
 
 Most languages provide big integer and big decimal datatypes (or libs). For example, in `java`, there are `Biginteger` and `Bigdecimal` to support large precision integer and float. In `python`, the default integer is biginteger type, and there also exists `Decimal` to support bigdecimal.
 
-# 
+# Differences
+
+* `bigint!` is for integer calculation, `bigdecimal!` is for float calculation
+* `bigint!` is saved in uint32, `bigdecimal!` is also saved in uint32, but the unit less than 1e8, you can call this base 1e8.
+* `bigint!` is suitable for base16 data calculation and show, if it shows in base10, the `form` will cost many `div 10` to get base10 string.
+* `bigdecimal!` is suitable for base10 data calculation and show, as one unit range is 0 ~ 99999999, it's easy to `form` it in base10 string.
+* `bigint!`'s precison is limit with bit length (default 1024), `bigdecimal!`'s precison is limit with digit length (default 20)
+
