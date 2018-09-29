@@ -61,6 +61,20 @@ For example, "0" will be saved in memory like this:
 | 2 | -2 | 0 | 0 | 0x55667788 | 0x11223344 |
 ```
 
+## math calculation
+
+Assumed there exist big1 and big2 for bigint!
+
+### add 
+
+1. first set carry flag = 0, position = unit 1
+2. add big1's unit and big2's unit and carry flag, if it overflowed, set carry flag = 1, then loop 2
+
+### sub
+
+
+
+
 # `bigdecimal!`
 
 # Interfaces in Red/System
