@@ -120,6 +120,70 @@ It's like integer! shift, just bit shift, no need to explain.
 
 # `bigdecimal!`
 
+In `bigint!` section, we saw `expo` and `prec` for `bigdecimal!`. There is a main reason to explain.
+
+`bigdecimal!` also can be defined as single file not depended on `bigint!`, but we will write many similar codes. To avoid this, `prec` can be used to distinguish `bigint!` and `bigdecimal!`.
+
+For example, `add` or `sub` depend on negative sign to call `absolute-add` or `absolute-sub`. So, we can define add/sub help function for decimal, then use `prec` to decide which one to be choosed.
+
+In `bigdecimal!` module, digits `add` can be defined like:
+
+```
+	add-raw: func [
+		big1				[bigdecimal!]
+		big2				[bigdecimal!]
+		free?				[logic!]
+		return:				[bigdecimal!]
+	][
+		as bigdecimal! bigint/add as bigint! big1 as bigint! big2 free?
+	]
+```
+
+
+## datatype define
+
+```
+bigdecimal!: alias struct! [
+	size		[integer!]				;-- size in integer!
+	used		[integer!]				;-- used length in integer!
+	expo		[integer!]
+	prec		[integer!]
+]
+```
+
+It's same with `bigint!`, so we can convert between each other through `as`
+
+## data structure
+
+```
+| size | used | expo | prec | unit 1 | unit 2 | ... | unit `used` | ... | unit `size` |
+```
+
+For example, "0" will be saved in memory like this:
+
+```
+| 1 | 1 | 0 | 20 | 0 |
+```
+
+"-1E100" will be saved in memory like this:
+
+```
+| 1 | -1 | 100 | 20 | 1 |
+```
+
+"1234567890.123456789" will be saved in memory like this:
+
+```
+| 3 | 3 | -9 | 20 | 23456789 | 45678901 | 123 |
+```
+
+"-1234567890.123456789" will be saved in memory like this:
+
+```
+| 3 | -3 | -9 | 20 | 23456789 | 45678901 | 123 |
+```
+
+
 # Interfaces in Red/System
 
 
