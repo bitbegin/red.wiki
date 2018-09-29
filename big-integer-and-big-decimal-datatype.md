@@ -10,6 +10,18 @@ In some cases, this situation is not allowed, for example, in money apps. So if 
 
 Most languages provide big integer and big decimal datatypes (or libs). For example, in `java`, there are `Biginteger` and `Bigdecimal` to support large precision integer and float. In `python`, the default integer is biginteger type, and there also exists `Decimal` to support bigdecimal.
 
+So, we can implement `bigint!` for big integer, and `bigdecimal!` for big float (in base10)
+
+# `bigint!`
+
+
+
+# `bigdecimal!`
+
+# Interfaces in Red/System
+
+
+
 # Differences
 
 * `bigint!` is for integer calculation, `bigdecimal!` is for float calculation
