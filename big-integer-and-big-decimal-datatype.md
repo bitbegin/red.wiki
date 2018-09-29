@@ -183,6 +183,13 @@ For example, "0" will be saved in memory like this:
 | 3 | -3 | -9 | 20 | 23456789 | 45678901 | 123 |
 ```
 
+## math calculation
+
+`bigdecimal!` use 1e8 as base unit, for example, `10 + 99999999` will produce "1" for high unit, `9` for low unit. This "1" high unit like uint32's overflow(carry flag). So, we need make sure every unit is base 1e8 (< 1e8), and process carry flag.
+
+## special functions
+
+* 
 
 # Interfaces in Red/System
 
