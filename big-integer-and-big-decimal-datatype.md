@@ -92,7 +92,7 @@ It's very complicated to explain this, so i put it's origin web sites here [HAC 
 
 ## left/right shift
 
-It's like integer! shift, just bit shift, no need to explain.
+It's like integer! shift, just bit shift.
 
 ## compare/modulo/load/form ...
 
