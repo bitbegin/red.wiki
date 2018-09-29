@@ -68,16 +68,31 @@ Assumed there exist big1 and big2 for bigint!
 ### add 
 
 1. first set carry flag = 0, position = unit 1
-2. add big1's unit and big2's unit and carry flag, if it overflowed, set carry flag = 1, position + 1, then loop 2
+2. add big1's unit and big2's unit and carry flag (if position overflowed, then break)
+3. if it overflowed, set carry flag = 1, position + 1, then loop 2
 
 ### sub
 
 1. first set carry flag = 0, position = unit 1
-2. sub big1's unit and big2's unit and carry flag, if it overflowed, set carry flag = 1, position + 1, then loop 2
+2. sub big1's unit and big2's unit and carry flag (if position overflowed, then break)
+3. if it overflowed, set carry flag = 1, position + 1, then loop 2
 
 ### mul
 
+It's a little complicated to explain this algorithm. 
 
+1. get a unit from big2 data buffer tail (if no data, then break)
+2. use this unit mul big1's every data unit, and add result's buffer data
+3. if overflowed, process carry flag
+4. move result's buffer back one position, continue loop 1
+
+## div
+
+It's very complicated to explain this, so i put it's origin web sites here [HAC 14.20](http://cacr.uwaterloo.ca/hac/about/chap14.pdf).
+
+## left/right shift
+
+It's like integer! shift, no need to explain.
 
 # `bigdecimal!`
 
@@ -92,4 +107,4 @@ Assumed there exist big1 and big2 for bigint!
 * `bigint!` is suitable for base16 data calculation and show, if it shows in base10, the `form` will cost many `div 10` to get base10 string.
 * `bigdecimal!` is suitable for base10 data calculation and show, as one unit range is 0 ~ 99999999, it's easy to `form` it in base10 string.
 * `bigint!`'s precison is limit with bit length (default 1024), `bigdecimal!`'s precison is limit with digit length (default 20)
-
+* `bigint!`'s (default 1024) range is [-2^1024, 2^1024], `bigdecimal!`'s (default 20 for max digits, -1000000000 for min exp, 1000000000 for max exp) range is [-99999999999999999999E-1000000000, 99999999999999999999E1000000000]
