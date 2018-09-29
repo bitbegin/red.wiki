@@ -55,10 +55,10 @@ For example, "0" will be saved in memory like this:
 ```
 
 
-"0x1122334455667788" will be saved in memory like this:
+"-0x1122334455667788" will be saved in memory like this:
 
 ```
-| 2 | 2 | 0 | 0 | 0x55667788 | 0x11223344 |
+| 2 | -2 | 0 | 0 | 0x55667788 | 0x11223344 |
 ```
 
 # `bigdecimal!`
