@@ -185,15 +185,22 @@ For example, "0" will be saved in memory like this:
 
 ## math calculation
 
-`bigdecimal!` use 1e8 as base unit, for example, `10 + 99999999` will produce "1" for high unit, `9` for low unit. This "1" high unit like uint32's overflow(carry flag). So, we need make sure every unit is base 1e8 (< 1e8), and process carry flag.
+`bigdecimal!` use 1e8 as base unit, for example, `10 + 99999999` will produce "1" for high unit, `9` for low unit. This "1" high unit like uint32's overflow(carry flag). 
+
+So, we need make sure every unit is base 1e8 (< 1e8), and process carry flag, and then we get `bigdecimal!`'s math calculation
 
 ## special functions
 
-* 
+* `NaN?` and `INF?` like in `float!`
+* `bigdecimal!`'s shift is different `bigint!`. `bigdecimal!`'s `shift` one digit is 10x.
+* there are many `*-raw` functions, and these are just suitable for digits calculation, not considering exponent.
+* `rounding mode`: as we define digits length (or precision), but the math calculation result maybe exceed this length (default 20 digits), so we need round it to <= digits length. There is definition for `ROUNDING!` in `bigint!` section.
 
 # Interfaces in Red/System
 
+## `bigint!`
 
+## `bigdecimal!`
 
 # Differences
 
