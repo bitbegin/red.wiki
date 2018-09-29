@@ -14,7 +14,52 @@ So, we can implement `bigint!` for big integer, and `bigdecimal!` for big float 
 
 # `bigint!`
 
+## datatype define
 
+```
+bigint!: alias struct! [
+	size		[integer!]				;-- size in integer!
+	used		[integer!]				;-- used length in integer!
+	expo		[integer!]
+	prec		[integer!]
+]
+```
+
+* `size`: for unit buffer size. After field `prec`, there continues unit buffer. 
+* `used`: the actual datas used length, if it's negative, the bigint! is a negative value.
+* `expo`: for bigdecimal!
+* `prec`: for bigdecimal!, and can be used to distinguish with bigdecimal!
+
+## data structure
+
+```
+| size | used | expo | prec | unit 1 | unit 2 | ... | unit `used` | ... | unit `size` |
+```
+
+For example, "0" will be saved in memory like this:
+
+```
+| 1 | 1 | 0 | 0 | 0 |
+```
+
+"-1" will be saved in memory like this:
+
+```
+| 1 | -1 | 0 | 0 | 1 |
+```
+
+"0x1122334455667788" will be saved in memory like this:
+
+```
+| 2 | 2 | 0 | 0 | 0x55667788 | 0x11223344 |
+```
+
+
+"0x1122334455667788" will be saved in memory like this:
+
+```
+| 2 | 2 | 0 | 0 | 0x55667788 | 0x11223344 |
+```
 
 # `bigdecimal!`
 
