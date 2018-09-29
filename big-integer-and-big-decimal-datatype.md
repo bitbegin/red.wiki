@@ -92,7 +92,31 @@ It's very complicated to explain this, so i put it's origin web sites here [HAC 
 
 ## left/right shift
 
-It's like integer! shift, no need to explain.
+It's like integer! shift, just bit shift, no need to explain.
+
+## compare/modulo/load/form ...
+
+* We also provide `compare/zero?*/negative?*` and so on functions, these also very useful.
+* `modulo` is related to rounding mode(it will be explained below). So we implement 10 modes.
+* `load-str` can get bigint! from string format. For example, base16 "11AA22CC" and base10 "296362700" will produce same bigint!
+* `form` will translate bigint! to ascii string, then this string can be print out.
+
+### rounding mode
+
+```
+#enum ROUNDING! [
+	ROUND-UP							;Rounds away from zero
+	ROUND-DOWN							;Rounds towards zero
+	ROUND-CEIL							;Rounds towards Infinity
+	ROUND-FLOOR							;Rounds towards -Infinity
+	ROUND-HALF-UP						;Rounds towards nearest neighbour. If equidistant, rounds away from zero
+	ROUND-HALF-DOWN						;Rounds towards nearest neighbour. If equidistant, rounds towards zero
+	ROUND-HALF-EVEN						;Rounds towards nearest neighbour. If equidistant, rounds towards even neighbour
+	ROUND-HALF-ODD						;Rounds towards nearest neighbour. If equidistant, rounds towards odd neighbour
+	ROUND-HALF-CEIL						;Rounds towards nearest neighbour. If equidistant, rounds towards Infinity
+	ROUND-HALF-FLOOR					;Rounds towards nearest neighbour. If equidistant, rounds towards -Infinity
+]
+```
 
 # `bigdecimal!`
 
