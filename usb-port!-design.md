@@ -4,15 +4,23 @@
 devices: query usb://
 = [
 make object! [
-    port: hid://vid-pid1/serialnum
+    port: hid://vid-pid1/serialnum1/interface0
     discription: ...
 ]
 make object! [
-    port: hid://vid-pid2/serialnum
+    port: hid://vid-pid1/serialnum1/interface1
     discription: ...
 ]
 make object! [
-    port: usb://vid-pid1/serialnum
+    port: usb://vid-pid1/serialnum2/interface0
+    discription: ...
+]
+make object! [
+    port: usb://vid-pid1/serialnum2/interface1
+    discription: ...
+]
+make object! [
+    port: hid://vid-pid2/serialnum3/interface0
     discription: ...
 ]
 ...
