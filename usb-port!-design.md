@@ -56,3 +56,34 @@ make object! [
 ]
 ...
 ```
+
+## open
+```
+port: open hid://vid-pid1/serialnum
+= make port! [
+    spec: make object! [
+        scheme: 'hid
+        user-info: none
+        host: "vid-pid1"
+        port: none
+        path: %/
+        target: %serialnum
+        query: none
+        fragment: none
+        ref: hid://vid-pid1/serialnum
+    ]
+    scheme: make object! [
+        
+    ]
+    actor: none
+    awake: none
+    state: make object! [
+        state: 'init
+        sub: none
+        error: none
+        closed?: false
+        info: none
+    ]
+    data: none
+]
+```
