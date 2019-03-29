@@ -1,3 +1,27 @@
+预计支持4类usb port!, `usb://`、`hid://`、`hub://`、`hcd://`
+
+## usb port!
+
+#### 通用的usb设备
+
+* url: `usb://`
+* 设备描述：所有的usb类型（包括hid/hub/hcd）
+
+#### hid设备
+
+* url: `hid://`
+* 设备描述：usb hid类型
+
+#### hub设备
+
+* url: `hub://`
+* 设备描述：usb hub类型
+
+#### hcd设备
+
+* url: `hcd://`
+* 设备描述：host controller
+
 ## query
 
 **Notes:** 假设pc上接有`hid://vid-pid1/serialnum1`、`usb://vid-pid1/serialnum2`、`hid://vid-pid2/serialnum3`
