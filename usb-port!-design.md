@@ -1,6 +1,6 @@
 ## query
 
-**Notes: ** 假设pc上接有`hid://vid-pid1/serialnum1`、`usb://vid-pid1/serialnum2`、`hid://vid-pid2/serialnum3`
+*Notes:* 假设pc上接有`hid://vid-pid1/serialnum1`、`usb://vid-pid1/serialnum2`、`hid://vid-pid2/serialnum3`
 
 * 获取所有usb设备：
 ```
