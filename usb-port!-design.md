@@ -1,8 +1,8 @@
 ## query
 
-*Notes:* 假设pc上接有`hid://vid-pid1/serialnum1`、`usb://vid-pid1/serialnum2`、`hid://vid-pid2/serialnum3`
+**Notes:** 假设pc上接有`hid://vid-pid1/serialnum1`、`usb://vid-pid1/serialnum2`、`hid://vid-pid2/serialnum3`
 
-* 获取所有usb设备：
+#### 获取所有usb设备：
 ```
 devices: query usb://
 = [
@@ -21,7 +21,7 @@ devices: query usb://
     ; other devices ...
 ]
 ```
-* 获取vid-pid1的所有usb设备：
+#### 获取vid-pid1的所有usb设备：
 ```
 devices: query usb://vid-pid1
 = [
@@ -36,7 +36,7 @@ devices: query usb://vid-pid1
 ]
 ```
 
-* 获取vid-pid1/serialnum1的所有usb设备：
+#### 获取vid-pid1/serialnum1的所有usb设备：
 
 ```
 devices: query usb://vid-pid1/serialnum1
@@ -48,7 +48,7 @@ devices: query usb://vid-pid1/serialnum1
 ]
 ```
 
-* 获取所有hid设备：
+#### 获取所有hid设备：
 ```
 devices: query hid://
 = [
@@ -64,7 +64,7 @@ devices: query hid://
 ]
 ```
 
-* 获取vid-pid1的所有hid设备：
+#### 获取vid-pid1的所有hid设备：
 ```
 devices: query hid://vid-pid1
 = [
@@ -75,7 +75,7 @@ devices: query hid://vid-pid1
 ]
 ```
 
-* 获取vid-pid1/serialnum1的所有hid设备：
+#### 获取vid-pid1/serialnum1的所有hid设备：
 ```
 devices: query hid://vid-pid1/serialnum1
 = [
@@ -86,7 +86,7 @@ devices: query hid://vid-pid1/serialnum1
 ]
 ```
 
-* 或许还支持hub、hcd(host controller)
+#### 或许还支持hub、hcd(host controller)
 ```
 devices: query hub://vid-pid4
 = [
@@ -103,9 +103,9 @@ devices: query hub://vid-pid4
 
 ## open
 
-* 打开`usb://vid-pid1/serialnum1`
+#### 打开`usb://vid-pid1/serialnum1`
 
-**Notes：** 设备端口0控制传输，如果serialnum1不存在，使用找到的第一个设备
+**Notes:** 设备端口0控制传输，如果serialnum1不存在，使用找到的第一个设备
 
 等价为： `usb://vid-pid1/serialnum1/transfer=Control`
 
@@ -174,9 +174,9 @@ port: open usb://vid-pid1/serialnum1
 
 ```
 
-* 打开`usb://vid-pid1/serialnum1/port=0102` （01或02为16进制端口编号）
+#### 打开`usb://vid-pid1/serialnum1/port=0102` （01或02为16进制端口编号）
 
-**Notes：** 端口1为read端口，端口2为write端口，默认中断传输
+**Notes:** 端口1为read端口，端口2为write端口，默认中断传输
 
 等价为： `usb://vid-pid1/serialnum1/in=01&out=02&transfer=Interrupt`
 
@@ -245,7 +245,7 @@ port: open usb://vid-pid1/serialnum1/port=0102
 
 ```
 
-* 自定义usb的pipo操作方式
+#### 自定义usb的pipo操作方式
 ```
 port: open usb://vid-pid1/serialnum1
 port/select-pipo: func [port [port!]][
@@ -255,12 +255,12 @@ port/select-pipo: func [port [port!]][
 ]
 ```
 
-* 打开`hid://vid-pid1/serialnum1/port=0102` （只支持中断传输）
-**Notes：** 端口1为read端口，端口2为write端口，中断传输
+#### 打开`hid://vid-pid1/serialnum1/port=0102` （只支持中断传输）
+**Notes:** 端口1为read端口，端口2为write端口，中断传输
 等价为： `hid://vid-pid1/serialnum1/in=01&out=02`
 port!信息和上面的类似
 
-* 自定义hid的pipo操作方式
+#### 自定义hid的pipo操作方式
 ```
 port: open hid://vid-pid1/serialnum1
 port/select-pipo: func [port [port!]][
