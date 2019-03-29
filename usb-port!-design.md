@@ -158,6 +158,7 @@ port: open usb://vid-pid1/serialnum1
             port/state/info: get-usb-info vid-pid1 none
             select-pipo port
             port/state/closed?: false
+            usb-open port
         ]
         insert: func [
             port [port!]
@@ -229,6 +230,7 @@ port: open usb://vid-pid1/serialnum1/port=0102
             port/state/info: get-usb-info vid-pid1 none
             select-pipo port
             port/state/closed?: false
+            usb-open port
         ]
         insert: func [
             port [port!]
