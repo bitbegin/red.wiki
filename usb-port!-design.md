@@ -31,20 +31,12 @@
 devices: query usb://
 = [
     make object! [
-        port: hid://vid-pid1/serialnum1
-        discriptions: ... ;(include report description)
-    ]
-    make object! [
         port: usb://vid-pid1/serialnum1
         discriptions: ...
     ]
     make object! [
         port: usb://vid-pid1/serialnum2
         discriptions: ...
-    ]
-    make object! [
-        port: hid://vid-pid2/serialnum3
-        discriptions: ...  ;(include report description)
     ]
     make object! [
         port: usb://vid-pid2/serialnum3
@@ -57,10 +49,6 @@ devices: query usb://
 ```
 devices: query usb://vid-pid1
 = [
-    make object! [
-        port: hid://vid-pid1/serialnum1
-        discriptions: ... ;(include report description)
-    ]
     make object! [
         port: usb://vid-pid1/serialnum1
         discriptions: ...
@@ -78,10 +66,6 @@ devices: query usb://vid-pid1
 devices: query usb://vid-pid1/serialnum1
 = [
     make object! [
-        port: hid://vid-pid1/serialnum1
-        discriptions: ... ;(include report description)
-    ]
-    make object! [
         port: usb://vid-pid1/serialnum1
         discriptions: ...
     ]
@@ -98,7 +82,7 @@ devices: query hid://
     ]
     make object! [
         port: hid://vid-pid2/serialnum3
-        discription: ...  ;(include report description)
+        discriptions: ...  ;(include report description)
     ]
     ; other hid devices ...
 ]
