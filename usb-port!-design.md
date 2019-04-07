@@ -1,30 +1,22 @@
-预计支持4类usb port!, `usb://`、`hid://`、`hub://`、`hcd://`
+预计支持2类usb port!, `usb://`、`hid://`。
 
 ## usb port!
 
-#### 通用的usb设备
+#### 厂商自定义usb设备类
 
 * url: `usb://`
-* 设备描述：所有的usb类型（包括hid/hub/hcd）
+* 设备描述：class为0xFF
 
 #### hid设备
 
 * url: `hid://`
 * 设备描述：usb hid类型
 
-#### hub设备
-
-* url: `hub://`
-* 设备描述：usb hub类型
-
-#### hcd设备
-
-* url: `hcd://`
-* 设备描述：host controller
-
 ## query
 
-**Notes:** 假设pc上接有`hid://vid-pid1/serialnum1`、`usb://vid-pid1/serialnum2`、`hid://vid-pid2/serialnum3`
+### 获取usb设备
+
+**Notes:** 假设pc上接有`usb://vid-pid1/serialnum1`、`usb://vid-pid1/serialnum2`、`usb://vid-pid2/serialnum3`
 
 #### 获取所有usb设备：
 ```
@@ -72,6 +64,10 @@ devices: query usb://vid-pid1/serialnum1
 ]
 ```
 
+### 获取hid设备
+
+**Notes:** 假设pc上接有`hid://vid-pid1/serialnum1`、`hid://vid-pid1/serialnum2`、`hid://vid-pid2/serialnum3`
+
 #### 获取所有hid设备：
 ```
 devices: query hid://
@@ -106,21 +102,6 @@ devices: query hid://vid-pid1/serialnum1
     make object! [
         port: hid://vid-pid1/serialnum1
         discriptions: ... ;(include report description)
-    ]
-]
-```
-
-#### 或许还支持hub、hcd(host controller)
-```
-devices: query hub://vid-pid4
-= [
-    make object! [
-        port: hub://vid-pid4/serialnum4
-        discriptions: ...
-    ]
-    make object! [
-        port: hub://vid-pid4/serialnum5
-        discriptions: ...
     ]
 ]
 ```
